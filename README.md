@@ -1,4 +1,5 @@
 # Stronger Baselines for Text-Guided Protein Design
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24447305.svg)](https://doi.org/10.5281/zenodo.24447305)
 
 Code and results for the baselines in our paper. The commands below run the
 methods from downloaded benchmark inputs and pretrained weights.
@@ -290,3 +291,20 @@ The last command summarizes the bundled inputs for
 `configs/methods.json` records the experiment settings; scripts use their own
 constants and command-line arguments. `configs/esmfold2.json` is loaded by the
 folding script. The ProDVa YAML files are loaded by upstream `dvagen`.
+
+## Citation
+[Stronger baselines for text-guided protein design](https://openreview.net/forum?id=jXij9TA9hh)  
+Yifan Deng, Xiao Luo, Anthony Gitter (2026)  
+NeurIPS 2026 Workshop: [I Can’t Believe It’s Not Better (ICBINB): Failure Modes of AI in Biology](https://neurips.cc/virtual/2026/loc/sydney/workshop/137508)
+
+```
+@inproceedings{deng_stronger_2026,
+	address = {Sydney, Australia},
+	title = {Stronger Baselines for Text-Guided Protein Design},
+	url = {https://openreview.net/forum?id=jXij9TA9hh},
+	booktitle = {{NeurIPS} 2026 {Workshop}: {I} {Can}{\textquoteright}t {Believe} {It}{\textquoteright}s {Not} {Better} ({ICBINB}): {Failure} {Modes} of {AI} in {Biology}},
+	author = {Deng, Yifan and Luo, Xiao and Gitter, Anthony},
+	month = dec,
+	year = {2026},
+}
+```
