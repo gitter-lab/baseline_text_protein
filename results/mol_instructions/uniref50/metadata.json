@@ -24,12 +24,14 @@
     "esm2_infill": {
       "search_artifact": "legacy_cached_8col",
       "fasta": "esm2_swissprotclap.fasta",
-      "m8": "esm2_swissprotclap.m8"
+      "m8": "esm2_swissprotclap.m8",
+      "backfill_artifact": "sequence_landscape_uniref50_2026_01_8col"
     },
     "mcmc": {
       "search_artifact": "legacy_cached_8col",
       "fasta": "mcmc_swissprotclap.fasta",
-      "m8": "mcmc_swissprotclap.m8"
+      "m8": "mcmc_swissprotclap.m8",
+      "backfill_artifact": "sequence_landscape_uniref50_2026_01_8col"
     },
     "pinal_k10": {
       "search_artifact": "legacy_cached_8col",
@@ -62,15 +64,15 @@
     },
     "esm2_infill": {
       "cached_queried": 5870,
-      "current_sequence_queries": 4156,
-      "different_sequence_queries": 1714,
+      "current_sequence_queries": 5806,
+      "different_sequence_queries": 64,
       "not_queried": 6
     },
     "mcmc": {
-      "cached_queried": 5070,
-      "current_sequence_queries": 5000,
+      "cached_queried": 5850,
+      "current_sequence_queries": 5780,
       "different_sequence_queries": 70,
-      "not_queried": 806
+      "not_queried": 26
     },
     "pinal_k10": {
       "cached_queried": 5876,
@@ -115,5 +117,15 @@
   "pinal_k50_run": {
     "mmseqs_version": "13.45111",
     "command": "mmseqs easy-search QUERY_FASTA DB OUT_M8 TMP_DIR --format-output query,target,pident,evalue,bits,qcov,tcov,alnlen -s 7.5 -e 1e-3 --max-seqs 10 --threads 28 --split-memory-limit 40G -v 3"
+  },
+  "esm2_mcmc_backfill_protocol": {
+    "tool": "MMseqs2 easy-search",
+    "mmseqs_version": "13.45111",
+    "database": "UniRef50 Release 2026_01 (2026-01-28)",
+    "parameters": "-s 7.5 -e 1e-3 --max-seqs 10 --format-output query,target,pident,evalue,bits,qcov,tcov,alnlen",
+    "rows_backfilled": {
+      "esm2_infill": 1650,
+      "mcmc": 780
+    }
   }
 }
