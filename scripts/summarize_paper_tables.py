@@ -102,7 +102,7 @@ def training_summary(rows: list[dict], main: dict[int, dict]) -> list[dict]:
             "n": len(values),
             "protrek_mean": mean,
             "protrek_median": median,
-            "protrek_sample_std": statistics.stdev(values) if len(values) > 1 else None,
+            "protrek_std": statistics.pstdev(values) if values else None,
             "full_n": len(full),
             "full_mean": full_mean,
             "full_median": full_median,

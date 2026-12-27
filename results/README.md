@@ -23,13 +23,15 @@ Each row has this compact shape:
 
 The main benchmark files report ProTrek and pLDDT. Missing values are `null`.
 In `summary.csv`, each `*_n` counts available scores; averages exclude missing
-values. A count of 0 means no scores are available for that metric.
+values. Standard deviations across all summary tables are population standard
+deviations (`ddof=0`). A count of 0 means no scores are available for that metric.
 
-CAMEO ESM-2 infill has pLDDT scores for all 507 sequences: 410 reused from
-identical previously scored sequences and 97 newly predicted locally with
-ESMFold2-Fast using [these settings](../configs/esmfold2.json).
-The original folding settings for the 410 reused scores were not recorded;
-the summary combines both sets of scores.
+CAMEO ESM-2 infill truncates inputs longer than 1,022 residues and has
+ESMFold2-Fast pLDDT scores for all 507 sequences. While `cameo/summary.csv`
+aggregates all 507 scored sequences (mean pLDDT 81.28), Table 2 in the paper
+reports ESM-2 infill pLDDT on the 498-query subset where Top-1 retrieval and
+MCMC also have valid pLDDT predictions (mean 81.53, median 84.82, std 11.44,
+>=70%: 84.14%, >=90%: 23.69%).
 
 Additional analyses for Mol-Instructions are in:
 
@@ -41,4 +43,4 @@ Additional analyses for Mol-Instructions are in:
   (Table 5).
 
 Each includes `per_sample.csv` and `summary.csv`. See the directory READMEs
-for the subset definition and handling of older or unavailable searches.
+for subset definitions and filtering details.

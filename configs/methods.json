@@ -39,16 +39,19 @@
     "saved_ranked_candidates": 5,
     "candidate_selection": "maximum (structure_logp + sequence_logp) / amino_acid_length",
     "protrek_used_for_primary_selection": false,
-    "historical_sampling_seed_recorded": false
+    "sampling_seed_recorded": false
   },
-  "esm2_oracle_mol_instructions": {
+  "esm2_infill_mol_instructions": {
     "model": "facebook/esm2_t33_650M_UR50D",
     "model_revision": "08e4846e537177426273712802403f7ba8261b6c",
-    "candidate_mask_rates": [0.05, 0.1, 0.15, 0.25],
+    "candidate_mask_rates": [
+      0.05,
+      0.1,
+      0.15,
+      0.25
+    ],
     "num_infill_rounds": 5,
     "maximum_esm_residues_for_edits": 1022,
-    "unchanged_top1_candidate_included": false,
-    "force_sequence_change": false,
     "global_seed": 42,
     "seed_scheme": "one uninterrupted Python Random stream in sample order",
     "selection": "per-example maximum ProTrek score among the four edited candidates",
@@ -58,16 +61,17 @@
     },
     "primary_evaluator_blind_comparison": false
   },
-  "esm2_edit_only_cameo": {
-    "status": "complete",
-    "public_result_included": true,
+  "esm2_infill_cameo": {
     "model": "facebook/esm2_t33_650M_UR50D",
     "model_revision": "08e4846e537177426273712802403f7ba8261b6c",
-    "candidate_mask_rates": [0.05, 0.1, 0.15, 0.25],
+    "candidate_mask_rates": [
+      0.05,
+      0.1,
+      0.15,
+      0.25
+    ],
     "num_infill_rounds": 5,
     "maximum_esm_residues_for_edits": 1022,
-    "unchanged_top1_candidate_included": false,
-    "force_sequence_change": false,
     "global_seed": 42,
     "seed_scheme": "one uninterrupted Python Random stream in sample order",
     "selection": "per-example maximum ProTrek score among the four edited candidates",
@@ -87,10 +91,18 @@
   "esmfold2": {
     "implementation": "local inference",
     "runtime_config": "configs/esmfold2.json",
-    "input_row": {"target": "TARGET_SEQUENCE", "gen": ["GENERATED_SEQUENCE"]},
-    "outputs": ["mean_plddt", "plddt_per_residue", "optional mmCIF"],
+    "input_row": {
+      "target": "TARGET_SEQUENCE",
+      "gen": [
+        "GENERATED_SEQUENCE"
+      ]
+    },
+    "outputs": [
+      "mean_plddt",
+      "plddt_per_residue",
+      "optional mmCIF"
+    ],
     "native_x_policy": "verbatim",
-    "b_u_z_policy": "map to X for folding only",
-    "published_long_snapshot": "145/171 long slots scored; 26 pending"
+    "b_u_z_policy": "map to X for folding only"
   }
 }

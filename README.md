@@ -258,7 +258,7 @@ outputs and summaries. The commands above write new runs under `outputs/`.
 |---|---:|
 | Natural reference | 26.8951 |
 | Top-1 retrieval | 24.9269 |
-| ProDVA | 17.0674 |
+| ProDVa | 17.0674 |
 | Pinal K=50 | 19.4327 |
 | ESM-2 infill | 25.4582 |
 | MCMC-50 | 26.2793 |
@@ -269,13 +269,16 @@ outputs and summaries. The commands above write new runs under `outputs/`.
 |---|---:|
 | Natural reference | 21.0915 |
 | Top-1 retrieval | 15.5606 |
-| ProDVA | 11.8094 |
+| ProDVa | 11.8094 |
 | Pinal K=50 | 17.0904 |
 | ESM-2 infill | 16.9451 |
 | MCMC-50 | 18.4133 |
 
 Each benchmark has `per_sample.jsonl` with sequences, ProTrek and pLDDT, plus
-`summary.csv`. Missing measurements are `null`. Recalculate these saved summaries:
+`summary.csv`. Missing measurements are `null`. For CAMEO, `cameo/summary.csv`
+averages all 507 scored ESM-2 infill pLDDT values, whereas Table 2 in the paper
+reports ESM-2 infill pLDDT on the 498-query subset shared with Top-1 and MCMC
+(see [results/README.md](results/README.md)). Recalculate these saved summaries:
 
 ```bash
 python scripts/summarize_results.py mol_instructions

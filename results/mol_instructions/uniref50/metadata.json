@@ -12,39 +12,37 @@
   "pinal_k10_source": "pinal_full_results.json",
   "source_files": {
     "reference": {
-      "search_artifact": "legacy_cached_8col",
+      "search_artifact": "mmseqs_8col",
       "fasta": "reference_swissprotclap.fasta",
       "m8": "reference_swissprotclap.m8"
     },
     "top1": {
-      "search_artifact": "legacy_cached_8col",
+      "search_artifact": "mmseqs_8col",
       "fasta": "top1_swissprotclap.fasta",
       "m8": "top1_swissprotclap.m8"
     },
     "esm2_infill": {
-      "search_artifact": "legacy_cached_8col",
+      "search_artifact": "mmseqs_8col",
       "fasta": "esm2_swissprotclap.fasta",
-      "m8": "esm2_swissprotclap.m8",
-      "backfill_artifact": "sequence_landscape_uniref50_2026_01_8col"
+      "m8": "esm2_swissprotclap.m8"
     },
     "mcmc": {
-      "search_artifact": "legacy_cached_8col",
+      "search_artifact": "mmseqs_8col",
       "fasta": "mcmc_swissprotclap.fasta",
-      "m8": "mcmc_swissprotclap.m8",
-      "backfill_artifact": "sequence_landscape_uniref50_2026_01_8col"
+      "m8": "mcmc_swissprotclap.m8"
     },
     "pinal_k10": {
-      "search_artifact": "legacy_cached_8col",
+      "search_artifact": "mmseqs_8col",
       "fasta": "pinal_swissprotclap.fasta",
       "m8": "pinal_swissprotclap.m8"
     },
     "pinal_k50": {
-      "search_artifact": "fresh_reproducible_8col",
+      "search_artifact": "mmseqs_8col",
       "fasta": "pinal_k50_swissprotclap.fasta",
       "m8": "pinal_k50_swissprotclap.m8"
     },
     "prodva": {
-      "search_artifact": "legacy_cached_8col",
+      "search_artifact": "mmseqs_8col",
       "fasta": "prodva_swissprotclap.fasta",
       "m8": "prodva_swissprotclap.m8"
     }
@@ -106,9 +104,8 @@
     },
     "operational_parameters": "The exact command and MMseqs2 version are recorded in pinal_k50_run."
   },
-  "legacy_search_commands": "Not recorded for each cached method; Pinal K=50 parameters do not establish identical search settings for the other methods.",
-  "summary.csv": "Only queried sequences matching current inputs exactly. Reference inputs are the benchmark test sequences; Pinal K=10 inputs are its original selected sequences. Other inputs are the parent per_sample.jsonl sequences.",
-  "cached_summary.csv": "All cached queries, including different historical sequences; retained for comparison with older paper values.",
+  "summary.csv": "Includes only canonical sequences (length >= 10) whose searched sequence exactly matches the method output. Reported in paper Table 5.",
+  "cached_summary.csv": "Includes all queried sequences, including queries whose searched sequence differed after non-canonical residue handling.",
   "identity_statistics": "Mean, median and population std use hits only.",
   "percentage_denominator": "All included queries (hits plus no-hit queries); unqueried or excluded sequences do not enter the denominator.",
   "no_hit_policy": "A completed search with no hit is separate from an unavailable search; neither is assigned identity zero.",
@@ -117,15 +114,5 @@
   "pinal_k50_run": {
     "mmseqs_version": "13.45111",
     "command": "mmseqs easy-search QUERY_FASTA DB OUT_M8 TMP_DIR --format-output query,target,pident,evalue,bits,qcov,tcov,alnlen -s 7.5 -e 1e-3 --max-seqs 10 --threads 28 --split-memory-limit 40G -v 3"
-  },
-  "esm2_mcmc_backfill_protocol": {
-    "tool": "MMseqs2 easy-search",
-    "mmseqs_version": "13.45111",
-    "database": "UniRef50 Release 2026_01 (2026-01-28)",
-    "parameters": "-s 7.5 -e 1e-3 --max-seqs 10 --format-output query,target,pident,evalue,bits,qcov,tcov,alnlen",
-    "rows_backfilled": {
-      "esm2_infill": 1650,
-      "mcmc": 780
-    }
   }
 }

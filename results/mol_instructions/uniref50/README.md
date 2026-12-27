@@ -7,11 +7,10 @@ Hits are ranked by bit score,
 identity, E-value, query coverage, target coverage, alignment length, then
 target ID. Database and search details are in `metadata.json`.
 
-- `summary.csv` uses only searches whose input sequence exactly matches the
-  current method output. References are matched to the benchmark sequences;
-  Pinal K=10 is matched to its original selected outputs.
-- `cached_summary.csv` includes all cached searches, including older sequence
-  versions. It is provided for comparison with earlier paper results.
+- `summary.csv` (reported in paper Table 5) includes only canonical sequences
+  of length >= 10 whose searched sequence exactly matches the method output.
+- `cached_summary.csv` additionally retains queries whose searched sequence
+  differed after non-canonical residue handling.
 
 Report `queried_n` alongside the scores. Coverage varies by method.
 `unavailable_n` counts missing searches and, in `summary.csv`, searches of

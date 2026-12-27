@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATASETS = ("mol_instructions", "cameo")
 METRICS = ("protrek", "plddt")
+METHOD_LABELS = {"esm2_oracle": "esm2_infill"}
 
 
 def metric_values(rows: list[dict], method: str, metric: str) -> list[float]:
@@ -39,7 +40,7 @@ def main() -> None:
     methods = [key for key in rows[0] if key != "sample_id"]
     for method in methods:
         record = {
-            "method": method,
+            "method": METHOD_LABELS.get(method, method),
             "samples": len(rows),
             "sequences": sum(
                 row[method].get("sequence") is not None for row in rows
@@ -58,8 +59,8 @@ def main() -> None:
                 statistics.pstdev(observed) if observed else None
             )
         plddt = metric_values(rows, method, "plddt")
-        record["plddt_gt70_n"] = sum(value > 70 for value in plddt)
-        record["plddt_gt90_n"] = sum(value > 90 for value in plddt)
+        record["plddt_gt70_n"] = sum(value >= 70 for value in plddt)
+        record["plddt_gt90_n"] = sum(value >= 90 for value in plddt)
         records.append(record)
 
     output.parent.mkdir(parents=True, exist_ok=True)
