@@ -296,12 +296,30 @@ constants and command-line arguments. `configs/esmfold2.json` is loaded by the
 folding script. The ProDVa YAML files are loaded by upstream `dvagen`.
 
 ## Citation
+### Full paper
+[Stronger baselines for text-guided protein design](https://arxiv.org/abs/2612.46659)  
+Yifan Deng, Xiao Luo, Anthony Gitter (2026)  
+arXiv:2612.46659 [cs.LG]
+
+```
+@article{deng_stronger_2026,
+	title = {Stronger Baselines for Text-Guided Protein Design},
+	url = {https://arxiv.org/abs/2612.46659},
+	doi = {10.48550/arXiv.2612.46659},
+	journal = {arXiv:2612.46659},
+	author = {Deng, Yifan and Luo, Xiao and Gitter, Anthony},
+	month = dec,
+	year = {2026}
+}
+```
+
+### Workshop
 [Stronger baselines for text-guided protein design](https://openreview.net/forum?id=jXij9TA9hh)  
 Yifan Deng, Xiao Luo, Anthony Gitter (2026)  
 NeurIPS 2026 Workshop: [I Can’t Believe It’s Not Better (ICBINB): Failure Modes of AI in Biology](https://neurips.cc/virtual/2026/loc/sydney/workshop/137508)
 
 ```
-@inproceedings{deng_stronger_2026,
+@inproceedings{deng_stronger_workshop_2026,
 	address = {Sydney, Australia},
 	title = {Stronger Baselines for Text-Guided Protein Design},
 	url = {https://openreview.net/forum?id=jXij9TA9hh},
